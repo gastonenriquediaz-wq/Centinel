@@ -29,7 +29,7 @@ export const EDUCATIONAL_TOPICS: EducationalTopic[] = [
     sections: [
       {
         subtitle: 'Características principales',
-        body: 'De acuerdo con las orientaciones de la UNESCO (2020), el acoso escolar presenta tres características principales que permiten diferenciarlo de otros conflictos entre estudiantes:',
+        body: 'De acuerdo con las orientaciones de la UNESCO (2023), el acoso escolar presenta tres características principales que permiten diferenciarlo de otros conflictos entre estudiantes:',
         recommendationsHeader: 'Características del acoso escolar:',
         recommendations: [
           'Intencionalidad: Hay una voluntad deliberada de dañar, intimidar o humillar.',
