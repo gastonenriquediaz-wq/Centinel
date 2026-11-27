@@ -358,7 +358,7 @@ export default function NewReportScreen() {
 
   const handleSubmit = async () => {
     if (!disclaimerAccepted) {
-      Alert.alert('Aviso obligatorio', 'Debes leer y aceptar el aviso sobre situaciones de emergencia para continuar.');
+      Alert.alert('Aviso obligatorio', 'Debés leer y aceptar el aviso sobre urgencias y canales de ayuda para continuar.');
       return;
     }
 
@@ -911,10 +911,13 @@ export default function NewReportScreen() {
           <Card style={styles.alertCard}>
             <Text style={styles.alertTitle}>⚠️ AVISO IMPORTANTE SOBRE URGENCIAS</Text>
             <Text style={styles.alertText}>
-              Centinel es un canal de comunicación escolar confidencial para seguimiento institucional y no reemplaza servicios de emergencia inmediata ni líneas de auxilio policial o médico.
+              Centinel es un canal de comunicación escolar confidencial para seguimiento institucional y no es un servicio de respuesta inmediata.
             </Text>
             <Text style={styles.alertSubtext}>
-              Si te encuentras o alguien se encuentra en peligro físico inminente, comunícate de inmediato con las líneas telefónicas de emergencia (911 o 102 de Protección a la Niñez y Adolescencia) o avisa a un adulto de confianza inmediatamente.
+              <Text style={styles.alertBold}>Emergencias (911):</Text> Si estás o alguien está en peligro inmediato, comunicate con el 911 o el servicio local de urgencias, o avisá a un adulto de confianza.
+            </Text>
+            <Text style={styles.alertSubtextLast}>
+              <Text style={styles.alertBold}>Línea 102 (no es un servicio de emergencia):</Text> Brinda escucha, orientación y acompañamiento a niñas, niños y adolescentes ante situaciones que afectan sus derechos.
             </Text>
 
             <TouchableOpacity
@@ -1327,8 +1330,19 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#B91C1C',
     lineHeight: 16,
-    marginBottom: 16,
+    marginBottom: 8,
     textAlign: 'justify',
+  },
+  alertSubtextLast: {
+    fontSize: 12,
+    color: '#B91C1C',
+    lineHeight: 16,
+    marginBottom: 14,
+    textAlign: 'justify',
+  },
+  alertBold: {
+    fontWeight: '700',
+    color: '#991B1B',
   },
   checkboxContainer: {
     flexDirection: 'row',

@@ -459,7 +459,8 @@ export default function AuthorityStatisticsScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={styles.headerTitle}>Métricas de Convivencia Escolar</Text>
                 <Text style={styles.headerSubtitle}>
-                  {institution?.name || 'Institución Educativa'} · {totalStudentsCount} estudiantes activos
+                  {institution?.name || 'Institución Educativa'} · {totalStudentsCount}{' '}
+                  {totalStudentsCount === 1 ? 'estudiante activo' : 'estudiantes activos'}
                 </Text>
               </View>
             </View>
@@ -514,7 +515,8 @@ export default function AuthorityStatisticsScreen() {
                 <Text style={styles.kpiLabel}>Reportes totales</Text>
                 <Text style={[styles.kpiValue, { color: '#1E3A8A' }]}>{kpis.totalReports}</Text>
                 <Text style={styles.kpiFoot}>
-                  {kpis.sentCount} sin intervenir · {kpis.attendedCount} gestionados
+                  {kpis.sentCount} sin intervenir · {kpis.attendedCount}{' '}
+                  {kpis.attendedCount === 1 ? 'gestionado' : 'gestionados'}
                 </Text>
               </View>
 
@@ -522,7 +524,8 @@ export default function AuthorityStatisticsScreen() {
                 <Text style={styles.kpiLabel}>Tasa de atención</Text>
                 <Text style={[styles.kpiValue, { color: '#15803D' }]}>{kpis.attentionRate}%</Text>
                 <Text style={styles.kpiFoot}>
-                  {kpis.inProgressCount} en seg. · {kpis.finalizedCount} finalizados
+                  {kpis.inProgressCount} en seg. · {kpis.finalizedCount}{' '}
+                  {kpis.finalizedCount === 1 ? 'finalizado' : 'finalizados'}
                 </Text>
               </View>
             </View>
@@ -532,7 +535,7 @@ export default function AuthorityStatisticsScreen() {
                 <Text style={styles.kpiLabel}>Expedientes de caso</Text>
                 <Text style={[styles.kpiValue, { color: '#B45309' }]}>{kpis.totalCases}</Text>
                 <Text style={styles.kpiFoot}>
-                  {kpis.openCases} abiertos · {kpis.trackingCases} en seguimiento
+                  {kpis.openCases} {kpis.openCases === 1 ? 'abierto' : 'abiertos'} · {kpis.trackingCases} en seguimiento
                 </Text>
               </View>
 
@@ -556,7 +559,7 @@ export default function AuthorityStatisticsScreen() {
               <Text style={styles.insightText}>
                 • <Text style={styles.insightBold}>Tipología predominante:</Text>{' '}
                 {diagnosticInsight.topSituation
-                  ? `${diagnosticInsight.topSituation.label} (${diagnosticInsight.topSituation.count} menciones, ${diagnosticInsight.topSituation.percentage}% del total).`
+                  ? `${diagnosticInsight.topSituation.label} (${diagnosticInsight.topSituation.count} ${diagnosticInsight.topSituation.count === 1 ? 'mención' : 'menciones'}, ${diagnosticInsight.topSituation.percentage}% del total).`
                   : 'Sin datos suficientes.'}
               </Text>
               <Text style={styles.insightText}>
@@ -568,7 +571,7 @@ export default function AuthorityStatisticsScreen() {
               {diagnosticInsight.topCourse && (
                 <Text style={styles.insightText}>
                   • <Text style={styles.insightBold}>Curso con mayor demanda:</Text>{' '}
-                  {`${diagnosticInsight.topCourse.course.year}° "${diagnosticInsight.topCourse.course.division}" (${diagnosticInsight.topCourse.course.shift}) con ${diagnosticInsight.topCourse.reportsCount} reporte(s).`}
+                  {`${diagnosticInsight.topCourse.course.year}° "${diagnosticInsight.topCourse.course.division}" (${diagnosticInsight.topCourse.course.shift}) con ${diagnosticInsight.topCourse.reportsCount} ${diagnosticInsight.topCourse.reportsCount === 1 ? 'reporte' : 'reportes'}.`}
                 </Text>
               )}
             </Card>
@@ -693,7 +696,9 @@ export default function AuthorityStatisticsScreen() {
               <View style={styles.recurrenceBannerRight}>
                 <Text style={styles.recurrenceDetailText}>
                   <Text style={{ fontWeight: '700' }}>{frequencyStats.highRecurrence}</Text> de{' '}
-                  {filteredReports.length} reportes corresponden a situaciones que ocurren{' '}
+                  {filteredReports.length}{' '}
+                  {filteredReports.length === 1 ? 'reporte' : 'reportes'}{' '}
+                  {frequencyStats.highRecurrence === 1 ? 'corresponde' : 'corresponden'} a situaciones que ocurren{' '}
                   <Text style={{ fontWeight: '700' }}>frecuentemente o casi todos los días</Text>.
                 </Text>
               </View>

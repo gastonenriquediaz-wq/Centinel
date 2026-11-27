@@ -14,6 +14,26 @@ import { Button } from '../../../src/components/ui/Button';
 import { useAuthStore } from '../../../src/store/auth.store';
 import { StudentsService, StudentWithCourse } from '../../../src/services/students.service';
 
+const formatBirthDate = (isoDate: string | null | undefined): string => {
+  if (!isoDate) return 'No registrada';
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) {
+    return `${match[3]}/${match[2]}/${match[1]}`;
+  }
+  return isoDate;
+};
+
+const formatRequestDateTime = (isoDateTime: string): string => {
+  const date = new Date(isoDateTime);
+  if (Number.isNaN(date.getTime())) return isoDateTime;
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  return `${day}/${month}/${year} ${hours}:${minutes}`;
+};
+
 export default function PendingRequestsScreen() {
   const { profile } = useAuthStore();
   const [requests, setRequests] = useState<StudentWithCourse[]>([]);
@@ -135,7 +155,7 @@ export default function PendingRequestsScreen() {
                   </Text>
                   <Text style={styles.detailRow}>
                     <Text style={styles.detailLabel}>Nacimiento: </Text>
-                    {item.birth_date || 'No registrada'}
+                    {formatBirthDate(item.birth_date)}
                   </Text>
                   <Text style={styles.detailRow}>
                     <Text style={styles.detailLabel}>Curso solicitado: </Text>
@@ -145,7 +165,7 @@ export default function PendingRequestsScreen() {
                   </Text>
                   <Text style={styles.detailRow}>
                     <Text style={styles.detailLabel}>Fecha solicitud: </Text>
-                    {new Date(item.created_at).toLocaleDateString()} {new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {formatRequestDateTime(item.created_at)}
                   </Text>
                 </View>
 

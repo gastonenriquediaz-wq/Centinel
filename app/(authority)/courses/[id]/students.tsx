@@ -22,6 +22,15 @@ import { CoursesService } from '../../../../src/services/courses.service';
 import { StudentsService, StudentWithCourse } from '../../../../src/services/students.service';
 import { Course } from '../../../../src/types/database.types';
 
+const formatBirthDate = (isoDate: string | null | undefined): string => {
+  if (!isoDate) return '';
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) {
+    return `${match[3]}/${match[2]}/${match[1]}`;
+  }
+  return isoDate;
+};
+
 export default function CourseStudentsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const courseId = Array.isArray(id) ? id[0] : id;
@@ -406,7 +415,7 @@ export default function CourseStudentsScreen() {
                     <Text style={styles.studentDni}>DNI: {item.dni || 'No especificado'}</Text>
                     {item.birth_date && (
                       <Text style={styles.studentBirth}>
-                        Nacimiento: {item.birth_date}
+                        Nacimiento: {formatBirthDate(item.birth_date)}
                       </Text>
                     )}
                   </View>

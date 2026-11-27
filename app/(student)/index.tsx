@@ -150,7 +150,7 @@ export default function StudentDashboard() {
           </View>
           <View style={styles.urgentNoticeBox}>
             <Text style={styles.noteText}>
-              ⚠️ En situaciones de riesgo físico inmediato o urgencias graves, comunícate de inmediato con las líneas 911 o 102.
+              ⚠️ Ante una emergencia o riesgo físico inmediato, comunicate con el 911 o el servicio local de urgencias. Para escucha, orientación y acompañamiento, podés llamar a la Línea 102 (no es un servicio de emergencia).
             </Text>
           </View>
         </Card>

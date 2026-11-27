@@ -1296,7 +1296,7 @@ function buildStatisticsReportHtml(params: StatisticsPdfInput): string {
           <p class="inst-sub">
             ${instAddress ? `Dirección: ${instAddress}` : 'Dirección y Equipo de Convivencia Escolar'}
             ${instCode ? ` · Código/CUE: ${instCode}` : ''}
-            · Matrícula activa: <strong>${totalStudentsCount} estudiantes</strong>
+            · Matrícula activa: <strong>${totalStudentsCount} ${totalStudentsCount === 1 ? 'estudiante' : 'estudiantes'}</strong>
           </p>
         </td>
         <td class="header-right">
@@ -1319,17 +1319,17 @@ function buildStatisticsReportHtml(params: StatisticsPdfInput): string {
         <td class="kpi-box">
           <div class="kpi-title">Reportes Totales</div>
           <div class="kpi-num" style="color:#1E3A8A;">${kpis.totalReports}</div>
-          <div class="kpi-sub">${kpis.sentCount} sin abrir · ${kpis.attendedCount} gestionados</div>
+          <div class="kpi-sub">${kpis.sentCount} sin abrir · ${kpis.attendedCount} ${kpis.attendedCount === 1 ? 'gestionado' : 'gestionados'}</div>
         </td>
         <td class="kpi-box" style="border-top-color:#16A34A;">
           <div class="kpi-title">Tasa de Atención</div>
           <div class="kpi-num" style="color:#15803D;">${kpis.attentionRate}%</div>
-          <div class="kpi-sub">${kpis.inProgressCount} en seg. · ${kpis.finalizedCount} finalizados</div>
+          <div class="kpi-sub">${kpis.inProgressCount} en seg. · ${kpis.finalizedCount} ${kpis.finalizedCount === 1 ? 'finalizado' : 'finalizados'}</div>
         </td>
         <td class="kpi-box" style="border-top-color:#D97706;">
           <div class="kpi-title">Expedientes de Caso</div>
           <div class="kpi-num" style="color:#B45309;">${kpis.totalCases}</div>
-          <div class="kpi-sub">${kpis.openCases} abiertos · ${kpis.trackingCases} en seg.</div>
+          <div class="kpi-sub">${kpis.openCases} ${kpis.openCases === 1 ? 'abierto' : 'abiertos'} · ${kpis.trackingCases} en seg.</div>
         </td>
         <td class="kpi-box" style="border-top-color:#7C3AED;">
           <div class="kpi-title">Casos Resueltos</div>
@@ -1345,7 +1345,7 @@ function buildStatisticsReportHtml(params: StatisticsPdfInput): string {
       </div>
       <div>• <strong>Tipología predominante:</strong> ${
         topSituation
-          ? `${escapeHtml(topSituation.label)} (${topSituation.count} menciones, ${topSituation.percentage}% del total).`
+          ? `${escapeHtml(topSituation.label)} (${topSituation.count} ${topSituation.count === 1 ? 'mención' : 'menciones'}, ${topSituation.percentage}% del total).`
           : 'Sin reportes registrados.'
       }</div>
       <div>• <strong>Espacio físico/virtual crítico:</strong> ${
@@ -1355,7 +1355,7 @@ function buildStatisticsReportHtml(params: StatisticsPdfInput): string {
       }</div>
       <div>• <strong>Curso con mayor demanda:</strong> ${
         topCourse
-          ? `${topCourse.course.year}.° "${escapeHtml(topCourse.course.division)}" (${escapeHtml(topCourse.course.shift)}) con ${topCourse.reportsCount} reporte(s).`
+          ? `${topCourse.course.year}.° "${escapeHtml(topCourse.course.division)}" (${escapeHtml(topCourse.course.shift)}) con ${topCourse.reportsCount} ${topCourse.reportsCount === 1 ? 'reporte' : 'reportes'}.`
           : 'Sin datos registrados.'
       }</div>
     </div>
