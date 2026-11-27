@@ -1,5 +1,5 @@
 -- ==============================================================================
--- CENTINEL - INCREMENTO 4: MENSAJERÍA BIDIRECCIONAL POR REPORTE Y REALTIME
+-- CENTINEL - MIGRACIÓN 04: MENSAJERÍA BIDIRECCIONAL POR REPORTE Y REALTIME
 -- ==============================================================================
 
 -- 1. Tabla de Mensajes por Reporte

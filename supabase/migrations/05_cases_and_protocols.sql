@@ -1,5 +1,5 @@
 -- ==============================================================================
--- CENTINEL - INCREMENTO 5: CASOS, ACTAS DIGITALES Y PROTOCOLO DE ACTUACIÓN
+-- CENTINEL - MIGRACIÓN 05: CASOS, ACTAS DIGITALES Y PROTOCOLO DE ACTUACIÓN
 -- ==============================================================================
 
 -- 1. Enums para estados de caso y tipos de acta

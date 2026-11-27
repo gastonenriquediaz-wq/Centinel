@@ -230,7 +230,8 @@ CREATE POLICY "Students can view own case metadata"
     )
   );
 
--- 8. Endurecimiento RLS: exigir account_status = 'approved' para insertar reportes y mensajes
+-- 8. Endurecimiento RLS: exigir account_status = 'approved' para insertar reportes y mensajes activos
+DROP POLICY IF EXISTS "Students can insert own reports" ON public.reports;
 DROP POLICY IF EXISTS "Students can create reports" ON public.reports;
 CREATE POLICY "Students can create reports"
   ON public.reports FOR INSERT
@@ -242,6 +243,7 @@ CREATE POLICY "Students can create reports"
     institution_id = public.get_auth_user_institution_id()
   );
 
+DROP POLICY IF EXISTS "Students can insert messages to own active reports" ON public.report_messages;
 DROP POLICY IF EXISTS "Students can insert messages on own reports" ON public.report_messages;
 CREATE POLICY "Students can insert messages on own reports"
   ON public.report_messages FOR INSERT
@@ -254,6 +256,7 @@ CREATE POLICY "Students can insert messages on own reports"
       SELECT 1 FROM public.reports r
       WHERE r.id = report_messages.report_id
         AND r.student_id = auth.uid()
+        AND r.status IN ('sent', 'in_progress')
     )
   );
 

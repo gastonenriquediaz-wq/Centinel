@@ -1,5 +1,5 @@
 -- ==============================================================================
--- CENTINEL - INCREMENTO 3: REPORTES, ARCHIVOS ADJUNTOS Y AUDITORÍA (CORREGIDO)
+-- CENTINEL - MIGRACIÓN 03: REPORTES, ARCHIVOS ADJUNTOS Y AUDITORÍA
 -- ==============================================================================
 
 -- 1. Tipos Enum

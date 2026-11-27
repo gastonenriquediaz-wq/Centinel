@@ -167,11 +167,11 @@ export default function NewReportScreen() {
       const currentVideos = attachments.filter((a) => a.type === 'video');
 
       if (mediaType === 'image' && currentImages.length >= 5) {
-        Alert.alert('Límite alcanzado', 'Puedes adjuntar como máximo 5 imágenes.');
+        Alert.alert('Límite alcanzado', 'Podés adjuntar como máximo 5 imágenes.');
         return;
       }
       if (mediaType === 'video' && currentVideos.length >= 1) {
-        Alert.alert('Límite alcanzado', 'Puedes adjuntar como máximo 1 video.');
+        Alert.alert('Límite alcanzado', 'Podés adjuntar como máximo 1 video.');
         return;
       }
 
@@ -232,23 +232,23 @@ export default function NewReportScreen() {
   const handleNext = () => {
     if (currentStep === 1) {
       if (selectedSituations.length === 0) {
-        Alert.alert('Campo requerido', 'Por favor selecciona al menos un tipo de situación.');
+        Alert.alert('Campo requerido', 'Por favor seleccioná al menos un tipo de situación.');
         return;
       }
       if (selectedSituations.includes('Otra situación') && !customSituation.trim()) {
-        Alert.alert('Campo requerido', 'Por favor especifica el tipo de situación.');
+        Alert.alert('Campo requerido', 'Por favor especificá el tipo de situación.');
         return;
       }
       if (selectedLocations.length === 0) {
-        Alert.alert('Campo requerido', 'Por favor selecciona al menos un lugar.');
+        Alert.alert('Campo requerido', 'Por favor seleccioná al menos un lugar.');
         return;
       }
       if (selectedLocations.includes('Otro lugar') && !customLocation.trim()) {
-        Alert.alert('Campo requerido', 'Por favor especifica el lugar del hecho.');
+        Alert.alert('Campo requerido', 'Por favor especificá el lugar del hecho.');
         return;
       }
       if (!frequency) {
-        Alert.alert('Campo requerido', 'Por favor selecciona con qué frecuencia ocurre la situación.');
+        Alert.alert('Campo requerido', 'Por favor seleccioná con qué frecuencia ocurre la situación.');
         return;
       }
 
@@ -461,8 +461,8 @@ export default function NewReportScreen() {
         <View style={styles.stepContainer}>
           {/* ¿Qué tipo de situación deseas comunicar? (Multi-select) */}
           <Card style={styles.card}>
-            <Text style={styles.label}>¿Qué tipo de situación deseas comunicar?</Text>
-            <Text style={styles.multiSelectHelp}>(Puedes marcar más de una opción)</Text>
+            <Text style={styles.label}>¿Qué tipo de situación deseás comunicar?</Text>
+            <Text style={styles.multiSelectHelp}>(Podés marcar más de una opción)</Text>
             {SITUATION_TYPES.map((type) => {
               const isChecked = selectedSituations.includes(type);
               return (
@@ -481,8 +481,8 @@ export default function NewReportScreen() {
 
             {selectedSituations.includes('Otra situación') && (
               <Input
-                label="Especifica qué otra situación ocurre"
-                placeholder="Escribe aquí el tipo..."
+                label="Especificá qué otra situación ocurre"
+                placeholder="Escribí aquí el tipo..."
                 value={customSituation}
                 onChangeText={setCustomSituation}
                 style={styles.customInput}
@@ -493,7 +493,7 @@ export default function NewReportScreen() {
           {/* ¿Dónde ocurrió o suele ocurrir? (Multi-select) */}
           <Card style={styles.card}>
             <Text style={styles.label}>¿Dónde ocurrió o suele ocurrir?</Text>
-            <Text style={styles.multiSelectHelp}>(Puedes marcar más de una opción)</Text>
+            <Text style={styles.multiSelectHelp}>(Podés marcar más de una opción)</Text>
             {LOCATIONS.map((loc) => {
               const isChecked = selectedLocations.includes(loc);
               return (
@@ -512,8 +512,8 @@ export default function NewReportScreen() {
 
             {selectedLocations.includes('Otro lugar') && (
               <Input
-                label="Especifica el lugar"
-                placeholder="Escribe el lugar aquí..."
+                label="Especificá el lugar"
+                placeholder="Escribí el lugar aquí..."
                 value={customLocation}
                 onChangeText={setCustomLocation}
                 style={styles.customInput}
@@ -773,7 +773,7 @@ export default function NewReportScreen() {
               Contá con tus palabras qué pasó, qué hicieron o dijeron las personas involucradas, cuándo ocurrió y cómo te sentiste. No te preocupes si no recordás todos los detalles.
             </Text>
             <Input
-              placeholder="Escribe aquí la descripción de lo sucedido..."
+              placeholder="Escribí aquí la descripción de lo sucedido..."
               value={description}
               onChangeText={setDescription}
               multiline
@@ -804,7 +804,7 @@ export default function NewReportScreen() {
           <Card style={styles.card}>
             <Text style={styles.sectionHeader}>Archivos Adjuntos (Opcional)</Text>
             <Text style={styles.sectionHelp}>
-              Puedes adjuntar hasta 5 fotos (máximo 25 MB en total) y hasta 1 video (máximo 40 MB).
+              Podés adjuntar hasta 5 fotos (máximo 25 MB en total) y hasta 1 video (máximo 40 MB).
             </Text>
 
             <View style={styles.mediaButtonsRow}>

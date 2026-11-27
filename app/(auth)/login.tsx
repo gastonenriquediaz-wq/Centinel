@@ -24,7 +24,11 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [statusBlockedInfo, setStatusBlockedInfo] = useState<string | null>(null);
+  const [statusBlockedInfo, setStatusBlockedInfo] = useState<{
+    title: string;
+    message: string;
+    icon: keyof typeof Ionicons.glyphMap;
+  } | null>(null);
 
   const { setSession, setProfile, sessionTimeoutMessage, setSessionTimeoutMessage } = useAuthStore();
   const insets = useSafeAreaInsets();
@@ -51,22 +55,38 @@ export default function LoginScreen() {
         if (profile.account_status === 'pending') {
           const pendingMsg =
             'Tu registro está pendiente de confirmación por una autoridad escolar. Debés esperar la aprobación de tu colegio antes de poder ingresar a la aplicación.';
-          setStatusBlockedInfo(pendingMsg);
+          setStatusBlockedInfo({
+            title: 'Esperando aprobación escolar',
+            message: pendingMsg,
+            icon: 'time-outline',
+          });
           Alert.alert('Cuenta pendiente de aprobación', pendingMsg, [{ text: 'Entendido' }]);
         } else if (profile.account_status === 'rejected') {
           const rejectedMsg =
             'Tu solicitud de registro ha sido RECHAZADA por las autoridades institucionales.';
-          setStatusBlockedInfo(rejectedMsg);
+          setStatusBlockedInfo({
+            title: 'Solicitud rechazada',
+            message: rejectedMsg,
+            icon: 'close-circle-outline',
+          });
           Alert.alert('Acceso no permitido', rejectedMsg, [{ text: 'Entendido' }]);
         } else if (profile.account_status === 'suspended') {
           const suspendedMsg =
             'Tu cuenta ha sido SUSPENDIDA temporalmente por las autoridades de la institución educativa. Por favor, acercate a Preceptoría o Dirección.';
-          setStatusBlockedInfo(suspendedMsg);
+          setStatusBlockedInfo({
+            title: 'Cuenta suspendida',
+            message: suspendedMsg,
+            icon: 'ban-outline',
+          });
           Alert.alert('Cuenta suspendida', suspendedMsg, [{ text: 'Entendido' }]);
         } else if (profile.account_status === 'inactive') {
           const inactiveMsg =
             'Esta cuenta se encuentra DESACTIVADA. Comunicate con las autoridades de tu colegio.';
-          setStatusBlockedInfo(inactiveMsg);
+          setStatusBlockedInfo({
+            title: 'Cuenta desactivada',
+            message: inactiveMsg,
+            icon: 'alert-circle-outline',
+          });
           Alert.alert('Cuenta inactiva', inactiveMsg, [{ text: 'Entendido' }]);
         }
         return;
@@ -152,14 +172,14 @@ export default function LoginScreen() {
             <View style={styles.alertBoxWarning}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                 <Ionicons
-                  name="time-outline"
+                  name={statusBlockedInfo.icon}
                   size={18}
                   color="#92400E"
                   style={{ marginRight: 6 }}
                 />
-                <Text style={styles.alertTitleWarning}>Esperando aprobación escolar</Text>
+                <Text style={styles.alertTitleWarning}>{statusBlockedInfo.title}</Text>
               </View>
-              <Text style={styles.alertTextWarning}>{statusBlockedInfo}</Text>
+              <Text style={styles.alertTextWarning}>{statusBlockedInfo.message}</Text>
             </View>
           )}
 
